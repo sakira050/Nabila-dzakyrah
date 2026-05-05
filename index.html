@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampanye Udara Bersih</title>
+    <style>
+        :root {
+            --abu-gelap: #4a4a4a;
+            --abu-muda: #d1d1d1;
+            --biru-langit: #3498db;
+            --biru-tua: #2980b9;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--abu-muda), var(--biru-langit));
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--abu-gelap);
+            font-size: 24px;
+        }
+
+        .sticker {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #btn-mau {
+            background-color: var(--biru-tua);
+            color: white;
+        }
+
+        #btn-mau:hover {
+            background-color: #1c5982;
+            transform: scale(1.1);
+        }
+
+        #btn-tidak {
+            background-color: var(--abu-gelap);
+            color: white;
+            position: absolute;
+        }
+
+        /* Pesan Hasil */
+        #pesan {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e8f6fd;
+            border-left: 5px solid var(--biru-langit);
+            border-radius: 10px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="sticker">🏭 ☁️ 🌳</div>
+        <h1>Apakah kamu mau membantu mengurangi pencemaran udara?</h1>
+        <p>Setiap tindakan kecilmu sangat berarti bagi paru-paru dunia!</p>
+
+        <div class="btn-container" id="container-tombol">
+            <button id="btn-mau" onclick="tampilkanPesan()">MAU</button>
+            <button id="btn-tidak" onmouseover="lari(this)">TIDAK</button>
+        </div>
+
+        <div id="pesan">
+            <div class="sticker">✨ 🚲 🪴</div>
+            <h3>Luar Biasa! 💙</h3>
+            <p>Terima kasih telah peduli! Mari mulai dengan menanam pohon, menggunakan transportasi umum, atau bersepeda. Bersama kita kembalikan langit biru Indonesia! 🇮🇩</p>
+        </div>
+    </div>
+
+    <script>
+        function lari(tombol) {
+            // Mengambil ukuran jendela agar tombol tidak keluar layar
+            const container = document.body;
+            const maxX = container.clientWidth - tombol.offsetWidth;
+            const maxY = container.clientHeight - tombol.offsetHeight;
+
+            // Menghasilkan posisi acak
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Mengubah posisi tombol menjadi absolut dan pindah ke posisi acak
+            tombol.style.position = "fixed";
+            tombol.style.left = randomX + "px";
+            tombol.style.top = randomY + "px";
+        }
+
+        function tampilkanPesan() {
+            // Menyembunyikan pertanyaan dan tombol
+            document.querySelector('h1').style.display = 'none';
+            document.querySelector('p').style.display = 'none';
+            document.getElementById('container-tombol').style.display = 'none';
+            document.querySelector('.sticker').style.display = 'none';
+
+            // Menampilkan pesan positif
+            const pesanBox = document.getElementById('pesan');
+            pesanBox.style.display = 'block';
+            
+            // Mengubah latar belakang menjadi lebih cerah/biru
+            document.body.style.background = "linear-gradient(135deg, #a1c4fd, #c2e9fb)";
+        }
+    </script>
+</body>
+</html>
